@@ -1,0 +1,79 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'ru.themixray'
+version = project.version
+
+base {
+    archivesName = 'VoxelLogs'
+}
+
+// plugin.yml генерируется из шаблона (см. src/main/templates/plugin.yml)
+processResources {
+    from('src/main/templates/plugin.yml') {
+        expand(version: project.version)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = "papermc-repo"
+        url = "https://repo.papermc.io/repository/maven-public/"
+    }
+    maven {
+        name = "sonatype"
+        url = "https://oss.sonatype.org/content/groups/public/"
+    }
+    maven {
+        url 'https://jitpack.io'
+    }
+    maven {
+        url 'https://repo.rosewooddev.io/repository/public/'
+    }
+    maven {
+        name "essentialsx-releases"
+        url "https://repo.essentialsx.net/releases/"
+    }
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT"
+    compileOnly files(
+            'libs/CdChunkPrivateAPI-0.0.2.jar',
+            'libs/AdvancedBan-Bundle-2.3.0-RELEASE.jar',
+            'libs/tigerreports.jar'
+    )
+
+    compileOnly 'org.black_ixx:playerpoints:3.2.7'
+    compileOnly 'net.luckperms:api:5.4'
+    compileOnly "com.github.MilkBowl:VaultAPI:1.7"
+    compileOnly 'net.essentialsx:EssentialsX:2.19.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+}
+
+def targetJavaVersion = 17
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+
+    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
+        options.release.set(targetJavaVersion)
+    }
+}
+
+build {
+    dependsOn(shadowJar)
+}

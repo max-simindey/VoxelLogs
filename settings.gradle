@@ -1,0 +1,4 @@
+rootProject.name = 'VoxelLogs'
+
+include 'spigot'
+include 'velocity'

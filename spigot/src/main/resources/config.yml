@@ -1,0 +1,28 @@
+log_formats:
+  ban: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  temp_ban: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  ip_ban: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  temp_ip_ban: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix {reason}}"
+  mute: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  temp_mute: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  warning: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  temp_warning: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  kick: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  note: "{date} {status} {moderator_prefix} {moderator} {moderator_suffix} {reason}"
+  password: "{date}"
+  vk: "{date} {status} {vk_id}"
+  coins: "{date} {added} {trader} {reason} ={total}"
+  points: "{date} {added} {trader} {reason} ={total}"
+  report: "{date} {reported}"
+  luckperms: "{date} {status} {group}"
+  privates: "{date} {status} {location} {remaining} {extra}"
+  messages: "{date} {message}"
+
+max_page_logs: 10 # максимальное кол-во логов на страницу
+save_scheduler: 60 # сколько секунд между сохранениями логов
+max_player_logs: 100 # максимальное кол-во логов игрока
+
+add_date_hours: 0 # добавить часы к времени в датах для синхронизации
+date_format: "dd-M-yyyy HH:mm:ss" # формат дат
+
+# Право на использование /voxellogs - "voxellogs.view"

@@ -1,0 +1,17 @@
+name: VoxelLogs
+version: ${version}
+main: ru.themixray.voxellogs.VoxelLogs
+author: TheMixRay
+api-version: '1.20'
+depend:
+- cdChunkPrivate
+- AdvancedBan
+- TigerReports
+- LuckPerms
+- PlayerPoints
+- Vault
+- Essentials
+commands:
+  voxellogs:
+    description: VoxelLogs viewer
+    permission: voxellogs.view
